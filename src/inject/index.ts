@@ -3,6 +3,7 @@ import injectMessages from 'virtual:bewly-inject-messages'
 
 import { CONTENT_SCRIPT_COMMIT } from '~/constants/contentScript'
 import { isSearchResultApiPath } from '~/constants/searchApi'
+import { setupSafariApiBridge } from '~/inject/safariApiBridge'
 import {
   getBilibiliDesktopNavigatorValues,
   isBilibiliWwwUrl,
@@ -5503,6 +5504,8 @@ if (isElectronEnv) {
       resolveSettingsReady = null
     }
   })
+
+  setupSafariApiBridge()
 
   // 请求初始设置
   window.postMessage(
