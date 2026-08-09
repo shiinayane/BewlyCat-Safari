@@ -20,11 +20,12 @@ export function resolveOptionsLocale(preferred?: string): SupportedLocale {
     return preferred as SupportedLocale
 
   const uiLang = typeof browser !== 'undefined' ? browser.i18n.getUILanguage() : navigator.language
-  if (uiLang === 'zh-CN' || uiLang === 'zh-SG')
+  // Safari may return script subtags such as 'zh-Hans' or 'zh-Hant-HK' instead of 'zh-CN' or 'zh-HK'
+  if (uiLang === 'zh-CN' || uiLang === 'zh-SG' || uiLang.startsWith('zh-Hans'))
     return LanguageType.Mandarin_CN
-  if (uiLang === 'zh-HK' || uiLang === 'zh-MO')
+  if (uiLang === 'zh-HK' || uiLang === 'zh-MO' || uiLang.startsWith('zh-Hant-HK') || uiLang.startsWith('zh-Hant-MO'))
     return LanguageType.Cantonese
-  if (uiLang === 'zh-TW')
+  if (uiLang === 'zh-TW' || uiLang.startsWith('zh-Hant'))
     return LanguageType.Mandarin_TW
   return LanguageType.English
 }

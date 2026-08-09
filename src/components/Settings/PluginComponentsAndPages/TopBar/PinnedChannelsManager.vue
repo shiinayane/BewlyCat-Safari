@@ -35,12 +35,12 @@ async function ensureChannelSvgSprite(element: HTMLElement | undefined) {
   }
 
   injectedSvgSpriteRoots.add(root)
-  const { SVG_ICONS } = await import('~/utils/svgIcons')
+  const { getSvgIcons } = await import('~/utils/svgIcons')
   if (root.querySelector('#channel-ai'))
     return
 
   const svgContainer = document.createElement('div')
-  svgContainer.innerHTML = SVG_ICONS
+  svgContainer.innerHTML = getSvgIcons()
   if (root instanceof ShadowRoot)
     root.appendChild(svgContainer)
   else
