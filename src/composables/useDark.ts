@@ -3,6 +3,7 @@ import { usePreferredDark } from '@vueuse/core'
 import { DARK_MODE_BASE_COLOR_CHANGE, IFRAME_DARK_MODE_CHANGE } from '~/constants/globalEvents'
 import { settings } from '~/logic'
 import { isHomePage, setCookie } from '~/utils/main'
+import { updateSafariCommentTheme } from '~/utils/safariCommentTheme'
 import {
   isFestivalPageUrl,
   isVideoPageGlassStyleEnabled,
@@ -282,6 +283,7 @@ export function useDark() {
     if (isBilibiliWebUrl(currentUrl.value) && isThemeManagedPage.value) {
       syncBilibiliTheme(isDark.value, !isSelectiveDark)
     }
+    updateSafariCommentTheme(isDark.value)
 
     // 统一剥离 B 站原生的 bili_dark：深色页使用插件自身 .dark（避免 #991 纹理遮罩），
     // 独立浅色页也需防止原站按旧的 theme_style=dark cookie 重新挂上 bili_dark。
