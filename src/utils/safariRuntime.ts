@@ -18,3 +18,8 @@ export function isSafariRuntime(
     /Apple/i.test(vendor)
   )
 }
+
+/** Safari exposes storage.sync as a local storage area without cross-device sync. */
+export function supportsBrowserSettingsSync(navigatorLike?: NavigatorLike): boolean {
+  return !isSafariRuntime(navigatorLike)
+}
